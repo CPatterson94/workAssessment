@@ -104,3 +104,91 @@ The application displays a discipleship program with:
 - Click section headers to expand/collapse content
 - Click "Mark Complete" to toggle completion status
 - Visual feedback with hover effects and state changes
+
+## Testing
+
+This project includes a comprehensive testing suite using Vitest and React Testing Library to ensure code quality and functionality.
+
+### Test Setup
+
+The testing environment includes:
+
+- **Vitest** - Fast test runner optimized for Vite
+- **React Testing Library** - Component testing utilities
+- **jsdom** - DOM simulation environment
+- **@testing-library/jest-dom** - Additional DOM matchers
+
+### Running Tests
+
+```bash
+# Run all tests once
+npm run test:run
+
+# Run tests in watch mode (for development)
+npm test
+
+# Run tests with UI interface
+npm run test:ui
+
+# Run tests with coverage report
+npm run test:coverage
+
+# Run specific test file
+npm run test:run -- src/test/App.test.jsx
+
+# Run linting
+npm run lint
+```
+
+### Test Coverage
+
+The test suite includes **32 comprehensive tests** covering:
+
+#### Unit Tests
+
+- **App.test.jsx** (3 tests) - Main application rendering
+- **Header.test.jsx** (5 tests) - Header component functionality
+- **ProgressSection.test.jsx** (5 tests) - Section state management
+- **SectionCard.test.jsx** (9 tests) - Individual section behavior
+- **DiscipleshipProgram.test.jsx** (6 tests) - Main component logic
+
+#### Integration Tests
+
+- **integration.test.jsx** (4 tests) - Complete user workflows
+
+### What's Tested
+
+- **Component Rendering** - All components render correctly
+- **User Interactions** - Clicking, expanding/collapsing sections
+- **State Management** - Section completion and open/closed states
+- **Responsive Design** - Multiple screen size handling
+- **Full User Flows** - End-to-end discipleship program workflows
+- **Edge Cases** - Button functionality based on section state
+- **UI Elements** - Headers, logos, text content, visual indicators
+
+### Test Structure
+
+```
+src/test/
+├── setup.js                    # Test configuration
+├── App.test.jsx               # Main app tests
+├── Header.test.jsx            # Header component tests
+├── ProgressSection.test.jsx   # Progress section tests
+├── SectionCard.test.jsx       # Section card tests
+├── DiscipleshipProgram.test.jsx # Main component tests
+└── integration.test.jsx       # End-to-end workflow tests
+```
+
+### Adding New Tests
+
+When adding new features:
+
+1. Create test files following the naming convention: `ComponentName.test.jsx`
+2. Import necessary testing utilities:
+   ```javascript
+   import { render, screen, fireEvent } from "@testing-library/react";
+   import { expect, test } from "vitest";
+   ```
+3. Write descriptive test names that explain the expected behavior
+4. Test both positive and negative scenarios
+5. Run tests frequently during development with `npm test`
